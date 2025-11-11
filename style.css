@@ -1,0 +1,263 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f4f4;
+  color: #222;
+  padding: 20px;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.dark {
+  background: #111;
+  color: #eee;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  animation: fadeIn 0.8s ease;
+}
+
+#toggleDark {
+  padding: 8px 12px;
+  cursor: pointer;
+  border: none;
+  background: #333;
+  color: white;
+  border-radius: 5px;
+  transition: transform 0.2s ease, background 0.3s;
+}
+
+#toggleDark:hover {
+  transform: scale(1.05);
+  background: #444;
+}
+
+.task-input {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  animation: slideDown 0.7s ease;
+}
+
+body.dark .task-input {
+  background: #222;
+}
+
+.task-input input,
+.task-input textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: border 0.3s ease, background 0.3s ease;
+}
+
+.task-input input:focus,
+.task-input textarea:focus {
+  border: 1px solid #007bff;
+  background: #eef5ff;
+}
+
+.task-input button {
+  width: 100%;
+  padding: 12px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.task-input button:hover {
+  background: #006ae0;
+  transform: scale(1.02);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+  animation: fadeIn 0.8s ease;
+}
+
+.task-container {
+  display: flex;
+  gap: 20px;
+}
+
+.task-section {
+  flex: 1;
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  animation: fadeIn 1s ease;
+}
+
+body.dark .task-section {
+  background: #222;
+}
+
+ul {
+  list-style: none;
+}
+
+.task-item {
+  background: #e9e9e9;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeSlide 0.5s forwards ease;
+  transition: transform 0.2s ease;
+}
+
+.task-item:hover {
+  transform: scale(1.02);
+}
+
+body.dark .task-item {
+  background: #333;
+}
+
+.task-item small {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.task-buttons {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.task-buttons button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.task-buttons button:hover {
+  transform: scale(1.05);
+}
+
+.complete-btn {
+  background: #28a745;
+  color: white;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.task-item.removed {
+  animation: slideOut 0.4s forwards ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+}
+
+@media (max-width: 900px) {
+  .task-container {
+    flex-direction: column;
+  }
+
+  .task-section {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  #toggleDark {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .task-input,
+  .task-section {
+    padding: 12px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .task-item {
+    padding: 10px;
+  }
+
+  .task-buttons button {
+    padding: 7px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  header h1 {
+    font-size: 20px;
+  }
+
+  #toggleDark {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}
